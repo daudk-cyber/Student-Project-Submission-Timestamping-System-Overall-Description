@@ -1,0 +1,66 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract ProjectTimestamping {
+
+    struct Project {
+        uint256 id;
+        string title;
+        string projectHash;
+        address submitter;
+        uint256 timestamp;
+    }
+
+    uint256 public projectCount;
+
+    mapping(uint256 => Project) public projects;
+    mapping(string => bool) public hashExists;
+
+    event ProjectSubmitted(
+        uint256 id,
+        string title,
+        string projectHash,
+        address submitter,
+        uint256 timestamp
+    );
+
+    function submitProject(string memory _title, string memory _projectHash) public {
+
+        require(!hashExists[_projectHash], "Project hash already submitted");
+
+        projectCount++;
+
+        projects[projectCount] = Project(
+            projectCount,
+            _title,
+            _projectHash,
+            msg.sender,
+            block.timestamp
+        );
+
+        hashExists[_projectHash] = true;
+
+        emit ProjectSubmitted(
+            projectCount,
+            _title,
+            _projectHash,
+            msg.sender,
+            block.timestamp
+        );
+    }
+
+    function getProject(uint256 _projectId)
+        public
+        view
+        returns (
+            uint256,
+            string memory,
+            string memory,
+            address,
+            uint256
+        )
+    {
+        Project memory p = projects[_projectId];
+        return (p.id, p.title, p.projectHash, p.submitter, p.timestamp);
+    }
+}
