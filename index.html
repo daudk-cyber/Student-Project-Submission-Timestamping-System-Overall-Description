@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Project Timestamping DApp</title>
+</head>
+<body>
+
+<h2>Submit Project</h2>
+
+<input type="text" id="title" placeholder="Project Title"><br><br>
+<input type="text" id="hash" placeholder="Project File Hash"><br><br>
+
+<button onclick="submitProject()">Submit Project</button>
+
+<h2>Get Project</h2>
+
+<input type="number" id="projectId" placeholder="Project ID">
+<button onclick="getProject()">Get Project</button>
+
+<h3>Output:</h3>
+<p id="output"></p>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers/dist/ethers.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
